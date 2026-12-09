@@ -1,0 +1,6 @@
+bin/
+obj/
+.vs/
+*.user
+src/Portfolio.Api/wwwroot/uploads/*
+!src/Portfolio.Api/wwwroot/uploads/.gitkeep

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07080d" />
+    <meta name="color-scheme" content="dark light" />
+
+    <script>
+      // Apply the saved theme before first paint so there is no flash. Dark is the default.
+      (function () {
+        var mode = 'dark';
+        try {
+          var saved = window.localStorage.getItem('portfolio-theme');
+          if (saved === 'light' || saved === 'dark') mode = saved;
+        } catch (e) {}
+        document.documentElement.setAttribute('data-theme', mode);
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute('content', mode === 'light' ? '#f6f7fb' : '#07080d');
+      })();
+    </script>
+
+    <title>Mohammed Abdelaleem | Full-Stack Software Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Mohammed Abdelaleem, a Full-Stack Software Developer building ASP.NET Core, Entity Framework Core and SQL Server applications with React and TypeScript."
+    />
+    <meta name="author" content="Mohammed Abdelaleem" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- TODO: add <link rel="canonical" href="https://YOUR-DOMAIN"> and og:url once you have a domain. -->
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Mohammed Abdelaleem | Full-Stack Software Developer" />
+    <meta
+      property="og:description"
+      content="ASP.NET Core, Entity Framework Core, SQL Server, React and TypeScript projects."
+    />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Mohammed Abdelaleem",
+        "jobTitle": "Full-Stack Software Developer",
+        "email": "mailto:mohammedabdelaleem20@gmail.com",
+        "sameAs": [
+          "https://github.com/mohammedabdelaleem",
+          "https://www.linkedin.com/in/mohammed-abd-el-aleem"
+        ]
+      }
+    </script>
+    <style>
+      html { background: #07080d; }
+      html[data-theme='light'] { background: #f6f7fb; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
