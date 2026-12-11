@@ -100,7 +100,7 @@ export default function SkillsSection() {
       <Container maxWidth="lg">
         <SectionHeading
           id="skills-title"
-          eyebrow="// toolbox"
+          eyebrow=""
           title="Technical Skills"
           subtitle="The languages, frameworks and tools I use to build and ship web applications."
         />

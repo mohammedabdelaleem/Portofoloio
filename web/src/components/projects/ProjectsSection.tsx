@@ -44,7 +44,7 @@ export default function ProjectsSection() {
       <Container maxWidth="lg">
         <SectionHeading
           id="projects-title"
-          eyebrow="// selected work"
+          eyebrow=""
           title="Projects"
           subtitle="Web applications I have built with ASP.NET Core, Entity Framework Core and SQL Server. Filter by technology or type, then open a project for the details."
         />

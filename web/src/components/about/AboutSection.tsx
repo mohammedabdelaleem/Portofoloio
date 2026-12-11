@@ -50,7 +50,7 @@ export default function AboutSection() {
   return (
     <Box component="section" id="about" aria-labelledby="about-title" sx={{ py: { xs: 9, md: 14 } }}>
       <Container maxWidth="lg">
-        <SectionHeading id="about-title" eyebrow="// about" title="About Me" />
+        <SectionHeading id="about-title" eyebrow="" title="About Me" />
 
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1.2fr 0.8fr' }, gap: { xs: 4, md: 7 } }}>
           <Box

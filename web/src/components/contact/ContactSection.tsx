@@ -94,7 +94,7 @@ export default function ContactSection() {
       <Container maxWidth="lg">
         <SectionHeading
           id="contact-title"
-          eyebrow="// contact"
+          eyebrow=""
           title="Let’s build something together"
           subtitle="I am open to junior full-stack and backend opportunities. Send me a message and I will get back to you."
         />

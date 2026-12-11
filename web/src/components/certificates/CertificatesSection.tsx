@@ -64,7 +64,7 @@ export default function CertificatesSection() {
       <Container maxWidth="lg">
         <SectionHeading
           id="certificates-title"
-          eyebrow="// credentials"
+          eyebrow=""
           title="Certificates"
           subtitle="Courses and credentials I have completed. Open a certificate to view the original file."
         />
