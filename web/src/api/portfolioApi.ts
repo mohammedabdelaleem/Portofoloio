@@ -1,3 +1,4 @@
+import { PROFILE, PROFILE_PHOTO_URL } from '../data/profile';
 import type { FilterGroup } from '../data/filters';
 import type { Project } from '../types/project';
 import type { Certificate, PortfolioData, Profile } from '../types/portfolio';
@@ -68,7 +69,11 @@ export async function fetchPortfolio(signal?: AbortSignal): Promise<PortfolioDat
   return {
     profile: {
       ...data.profile,
-      photoUrl: resolveAsset(data.profile.photoUrl),
+      // The hero shows the local portrait first and swaps to this admin-uploaded photo only once
+      // it has fully loaded, so a sleeping API host never leaves an empty frame.
+      // The LinkedIn URL is single-sourced from the frontend so the site uses one address.
+      photoUrl: resolveAsset(data.profile.photoUrl) ?? PROFILE_PHOTO_URL,
+      linkedin: PROFILE.linkedin,
       githubRepos: `${data.profile.github}?tab=repositories`,
     },
     certificates: (data.certificates ?? []).map((c) => ({ ...c, fileUrl: resolveAsset(c.fileUrl) })),

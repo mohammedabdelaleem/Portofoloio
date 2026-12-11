@@ -5,14 +5,14 @@ import type { Project } from '../types/project';
  * Filters are computed from `category` and `technologies`, so a new project
  * shows up under the right filters automatically.
  *
- * Content below is taken from your CV. Fields marked TODO are still missing.
+ * Content below is taken from your CV and the repositories' READMEs and source.
  */
 export const projects: Project[] = [
   {
     id: 1,
     title: 'Wegoo – Social Media Platform',
     description:
-      'A social network for sharing posts and stories, with friend requests, follows, reactions, live notifications and an admin moderation area.',
+      'A social network for posts, stories, friendships and live SignalR notifications, with an admin moderation area.',
     category: ['Backend', 'MVC', 'Full-Stack'],
     technologies: [
       'C#',
@@ -24,8 +24,8 @@ export const projects: Project[] = [
       'AJAX',
       'Bootstrap',
     ],
-    image: null, // TODO: add /images/projects/wegoo.png
-    githubUrl: null, // TODO: add the Wegoo repository URL
+    image: null, // set to '/images/projects/<name>.webp' once a real screenshot exists
+    githubUrl: 'https://github.com/mohammedabdelaleem/Wegoo',
     liveUrl: null,
     featured: true,
     overview:
@@ -49,7 +49,7 @@ export const projects: Project[] = [
     id: 2,
     title: 'Vollo Booking Management System',
     description:
-      'A villa reservation system where guests check availability, book and pay online, and admins run daily operations.',
+      'A villa booking system with date-based availability, Stripe payments and an admin dashboard for daily operations.',
     category: ['Backend', 'MVC', 'Full-Stack'],
     technologies: [
       'C#',
@@ -61,8 +61,8 @@ export const projects: Project[] = [
       'Rotativa',
       'ApexCharts',
     ],
-    image: null, // TODO: add /images/projects/vollo-booking.png
-    githubUrl: null, // TODO: add the Vollo repository URL
+    image: null, // set to '/images/projects/<name>.webp' once a real screenshot exists
+    githubUrl: 'https://github.com/mohammedabdelaleem/Vollo-Booking-Management-System',
     liveUrl: null,
     featured: true,
     overview:
@@ -85,7 +85,7 @@ export const projects: Project[] = [
     id: 3,
     title: 'LapShop.MVC – E-commerce Application',
     description:
-      'An online laptop store covering browsing, product details, cart, Stripe checkout, order history and a full admin back office.',
+      'An online laptop store with cart, Stripe checkout and refunds, plus a full admin back office for products and orders.',
     category: ['Backend', 'MVC', 'API', 'Full-Stack'],
     technologies: [
       'C#',
@@ -97,8 +97,8 @@ export const projects: Project[] = [
       'Mapster',
       'REST API',
     ],
-    image: null, // TODO: add /images/projects/lapshop.png
-    githubUrl: null, // TODO: add the LapShop repository URL
+    image: null, // set to '/images/projects/<name>.webp' once a real screenshot exists
+    githubUrl: 'https://github.com/mohammedabdelaleem/LapShop.MVC',
     liveUrl: null,
     featured: true,
     overview:
@@ -132,12 +132,12 @@ export const projects: Project[] = [
       'JavaScript',
       'Bootstrap',
     ],
-    image: null, // TODO: add /images/projects/commitmentprog.png
-    githubUrl: null, // TODO: add the CommitmentProg repository URL
+    image: null, // set to '/images/projects/<name>.webp' once a real screenshot exists
+    githubUrl: 'https://github.com/mohammedabdelaleem/CommitmentProg.MVC',
     liveUrl: null,
     featured: true,
     overview:
-      'Built during military service for a real organizational need: a single place where planners prepare, review and print each day’s commitments and the officers responsible. The responsible leader was very satisfied with the result. Built on ASP.NET Core MVC (.NET 9) with an Arabic RTL interface.',
+      'Built for a military organization on a leader’s assignment, to organize and manage its daily commitments in one place. Planners record each day’s senior and duty officers and every commitment (time, internal or external type, priority, location, attendance notes and participating branches), schedule duty officers by month, and print clean daily sheets that can hide selected commitments. Built on ASP.NET Core MVC (.NET 9) with an Arabic right-to-left interface.',
     features: [
       'Daily plans recording senior and duty officers, with commitments that hold time, type (internal or external), priority, location, attendance notes and participating branches',
       'Monthly duty scheduling with bulk creation of daily plans from the schedule',
@@ -155,7 +155,7 @@ export const projects: Project[] = [
     id: 6,
     title: 'Survey Basket API',
     description:
-      'A RESTful survey and polling API with JWT authentication, permission-based access control, vote analytics and background jobs.',
+      'A RESTful polling API with JWT authentication, permission-based access, vote analytics and background jobs.',
     category: ['Backend', 'API'],
     technologies: [
       'C#',
@@ -171,7 +171,7 @@ export const projects: Project[] = [
       'Scalar',
       'HybridCache',
     ],
-    image: null, // TODO: add /images/projects/surveybasket.png
+    image: null, // set to '/images/projects/<name>.webp' once a real screenshot exists
     githubUrl: 'https://github.com/mohammedabdelaleem/SurveyBasket',
     liveUrl: null,
     featured: true,
@@ -197,15 +197,43 @@ export const projects: Project[] = [
   },
   {
     id: 5,
-    title: 'Tickify',
-    description: 'Project details coming soon.',
-    category: [],
-    technologies: [],
-    image: null, // TODO: add /images/projects/tickify.png
-    githubUrl: null, // TODO: add the Tickify repository URL
+    title: 'Tickify – Movie Ticket Booking & E-commerce',
+    description: 'A movie ticket booking and e-commerce app with cart, Stripe checkout, order tracking and admin and delivery roles.',
+    category: [
+      'Backend',
+      'MVC',
+      'Full-Stack',
+    ],
+    technologies: [
+      'C#',
+      'ASP.NET Core MVC',
+      'Entity Framework Core',
+      'SQL Server',
+      'ASP.NET Core Identity',
+      'Stripe Checkout',
+      'Mapster',
+      'FluentValidation',
+      'Bootstrap',
+      'jQuery',
+    ],
+    image: null,
+    githubUrl: 'https://github.com/mohammedabdelaleem/Tickify',
     liveUrl: null,
-    placeholder: true,
-    // TODO: fill in description, category, technologies, overview, features and
-    // architecture, then remove `placeholder: true`.
+    featured: true,
+    overview: 'A movie ticket booking and e-commerce system. Customers browse movies, actors and producers, fill a cart and pay through Stripe Checkout, while admins manage the catalog, users, roles and the order workflow. Built on ASP.NET Core MVC (.NET 9) with SQL Server.',
+    features: [
+      'Registration and sign-in with ASP.NET Core Identity and role-based access for customers, admins and delivery staff',
+      'Browse and search movies, actors and producers, with a shopping cart and a live cart summary',
+      'Stripe Checkout payments and a personal order history',
+      'Admin management of movies, actors, producers, cinemas, halls and benches',
+      'User and role administration, including locking and unlocking accounts',
+      'Order workflow covering processing, shipping, delivery-man assignment and cancellation with refunds',
+    ],
+    architecture: [
+      'Solution split into Entities, DataAccess, Utilities and Mvc projects',
+      'Code-first EF Core with migrations and seed data for roles, users and default entities',
+      'Soft delete and audit fields, with Mapster for DTO mapping and FluentValidation for input checks',
+      'View components such as the shopping cart summary, and AJAX deletion with SweetAlert2 confirmation',
+    ],
   },
 ];

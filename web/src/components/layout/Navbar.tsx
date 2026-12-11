@@ -15,7 +15,7 @@ import {
 } from '@mui/material';
 import MenuRoundedIcon from '@mui/icons-material/MenuRounded';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import { usePortfolio } from '../../data/PortfolioProvider';
 import { COLORS, GRADIENT } from '../../theme/theme';
@@ -104,7 +104,7 @@ export default function Navbar() {
                     {item.label}
                     {isActive && (
                       <Box
-                        component={motion.span}
+                        component={m.span}
                         layoutId="nav-indicator"
                         sx={{
                           position: 'absolute',

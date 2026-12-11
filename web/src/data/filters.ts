@@ -56,5 +56,8 @@ export const FILTER_GROUPS: readonly FilterGroup[] = [
   },
 ];
 
-/** Set to true to hide filter chips that currently match zero projects. */
-export const HIDE_EMPTY_FILTERS = false;
+/**
+ * Hide filter chips that currently match zero projects. Counts are computed from the
+ * live project data, so a chip reappears automatically once a project uses that tag.
+ */
+export const HIDE_EMPTY_FILTERS = true;

@@ -4,7 +4,7 @@ import DnsRoundedIcon from '@mui/icons-material/DnsRounded';
 import WebRoundedIcon from '@mui/icons-material/WebRounded';
 import StorageRoundedIcon from '@mui/icons-material/StorageRounded';
 import BuildRoundedIcon from '@mui/icons-material/BuildRounded';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { usePortfolio } from '../../data/PortfolioProvider';
 import type { SkillCategory } from '../../types/skill';
 import { COLORS, GRADIENT } from '../../theme/theme';
@@ -20,7 +20,7 @@ const ICONS: Record<SkillCategory['icon'], ReactElement> = {
 
 function SkillCard({ category, index }: { category: SkillCategory; index: number }) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
@@ -89,7 +89,7 @@ function SkillCard({ category, index }: { category: SkillCategory; index: number
         ))}
       </Box>
     </GlassPanel>
-    </motion.div>
+    </m.div>
   );
 }
 

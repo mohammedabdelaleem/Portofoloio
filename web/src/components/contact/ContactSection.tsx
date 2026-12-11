@@ -1,10 +1,14 @@
 import type { ReactNode } from 'react';
-import { Box, Container, Typography } from '@mui/material';
+import { Box, Button, Container, Typography } from '@mui/material';
 import MailOutlineRoundedIcon from '@mui/icons-material/MailOutlineRounded';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import ArrowOutwardRoundedIcon from '@mui/icons-material/ArrowOutwardRounded';
-import { motion } from 'framer-motion';
+import PhoneRoundedIcon from '@mui/icons-material/PhoneRounded';
+import PlaceOutlinedIcon from '@mui/icons-material/PlaceOutlined';
+import DownloadRoundedIcon from '@mui/icons-material/DownloadRounded';
+import { m } from 'framer-motion';
+import { CONTACT_EXTRAS, CV_FILENAME, CV_URL } from '../../data/profile';
 import { usePortfolio } from '../../data/PortfolioProvider';
 import { COLORS } from '../../theme/theme';
 import GlassPanel from '../common/GlassPanel';
@@ -17,14 +21,19 @@ interface ChannelProps {
   value: string;
   href: string;
   external?: boolean;
+  /** Render without a link (e.g. location). */
+  plain?: boolean;
+  /** Break points allowed inside the value (used for the email so it wraps only at '@'). */
+  breakAtAt?: boolean;
 }
 
-function Channel({ icon, label, value, href, external = true }: ChannelProps) {
+function Channel({ icon, label, value, href, external = true, plain = false, breakAtAt = false }: ChannelProps) {
+  const parts = breakAtAt ? value.split('@') : [value];
   return (
     <Box
-      component="a"
-      href={href}
-      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+      component={plain ? 'div' : 'a'}
+      {...(plain ? {} : { href })}
+      {...(!plain && external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
       sx={{
         display: 'flex',
         alignItems: 'center',
@@ -62,9 +71,18 @@ function Channel({ icon, label, value, href, external = true }: ChannelProps) {
         <Typography variant="caption" color="text.secondary">
           {label}
         </Typography>
-        <Typography sx={{ fontWeight: 600, overflowWrap: 'anywhere' }}>{value}</Typography>
+        <Typography sx={{ fontWeight: 600, overflowWrap: 'break-word', wordBreak: 'normal' }}>
+          {parts.length === 2 ? (
+            <>
+              {parts[0]}
+              <wbr />@{parts[1]}
+            </>
+          ) : (
+            value
+          )}
+        </Typography>
       </Box>
-      <ArrowOutwardRoundedIcon fontSize="small" sx={{ color: COLORS.muted }} />
+      {!plain && <ArrowOutwardRoundedIcon fontSize="small" sx={{ color: COLORS.muted }} />}
     </Box>
   );
 }
@@ -82,7 +100,7 @@ export default function ContactSection() {
         />
 
         <Box
-          component={motion.div}
+          component={m.div}
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
@@ -96,9 +114,41 @@ export default function ContactSection() {
               value={profile.email}
               href={`mailto:${profile.email}`}
               external={false}
+              breakAtAt
             />
+            {CONTACT_EXTRAS.phone && (
+              <Channel
+                icon={<PhoneRoundedIcon />}
+                label="Phone"
+                value={CONTACT_EXTRAS.phone}
+                href={`tel:${CONTACT_EXTRAS.phone.replace(/[^\d+]/g, '')}`}
+                external={false}
+              />
+            )}
+            {(CONTACT_EXTRAS.city ?? profile.location) && (
+              <Channel icon={<PlaceOutlinedIcon />} label="Location" value={(CONTACT_EXTRAS.city ?? profile.location) as string} href="" plain />
+            )}
             <Channel icon={<LinkedInIcon />} label="LinkedIn" value={profile.fullName ?? profile.name} href={profile.linkedin} />
             <Channel icon={<GitHubIcon />} label="GitHub" value={`@${profile.github.replace(/\/+$/, '').split('/').pop()}`} href={profile.github} />
+            {CONTACT_EXTRAS.availability && (
+              <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, px: 0.5, color: COLORS.muted, fontSize: 14 }}>
+                <Box
+                  aria-hidden="true"
+                  sx={{ width: 9, height: 9, borderRadius: '50%', background: '#22c55e', boxShadow: '0 0 0 4px rgba(34,197,94,0.18)' }}
+                />
+                {CONTACT_EXTRAS.availability}
+              </Box>
+            )}
+            <Button
+              component="a"
+              href={CV_URL}
+              download={CV_FILENAME}
+              variant="outlined"
+              startIcon={<DownloadRoundedIcon />}
+              sx={{ alignSelf: 'start', color: COLORS.text, borderColor: 'var(--border-strong)' }}
+            >
+              Download CV
+            </Button>
           </Box>
 
           <GlassPanel sx={{ p: { xs: 2.5, md: 4 } }}>

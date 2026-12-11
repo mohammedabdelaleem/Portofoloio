@@ -3,7 +3,6 @@ import { Box, Button, Chip, IconButton, Stack, Tooltip, Typography, useMediaQuer
 import GitHubIcon from '@mui/icons-material/GitHub';
 import ArrowOutwardRoundedIcon from '@mui/icons-material/ArrowOutwardRounded';
 import type { Project } from '../../types/project';
-import { usePortfolio } from '../../data/PortfolioProvider';
 import { COLORS } from '../../theme/theme';
 import ProjectCover from './ProjectCover';
 
@@ -20,13 +19,12 @@ const MAX_BADGES_IN_OVERLAY = 6;
 const MAX_PREVIEW_FEATURES = 2;
 
 export default function ProjectCard({ project, revealed, onOpen, onReveal }: ProjectCardProps) {
-  const { profile } = usePortfolio();
   // Hover is a mouse affordance; touch devices use tap-to-reveal instead.
   const canHover = useMediaQuery('(hover: hover) and (pointer: fine)');
 
-  const hasRepo = project.githubUrl !== null;
-  const githubHref = project.githubUrl ?? profile.githubRepos;
-  const githubLabel = hasRepo ? `${project.title} on GitHub` : 'GitHub profile';
+  // Only a real repository link is ever shown; never fall back to the generic profile URL.
+  const githubHref = project.githubUrl;
+  const githubLabel = `${project.title} on GitHub`;
   const extraBadges = Math.max(0, project.technologies.length - MAX_BADGES_ON_CARD);
   const previewFeatures = project.features?.slice(0, MAX_PREVIEW_FEATURES) ?? [];
 
@@ -110,7 +108,15 @@ export default function ProjectCard({ project, revealed, onOpen, onReveal }: Pro
           <Typography
             variant="body2"
             color="text.secondary"
-            sx={{ display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}
+            title={project.description}
+            sx={{
+              display: '-webkit-box',
+              WebkitLineClamp: 2,
+              WebkitBoxOrient: 'vertical',
+              overflow: 'hidden',
+              lineHeight: 1.5,
+              minHeight: '3em', // always reserve two lines so cards stay aligned
+            }}
           >
             {project.description}
           </Typography>
@@ -236,6 +242,7 @@ export default function ProjectCard({ project, revealed, onOpen, onReveal }: Pro
               >
                 View details
               </Button>
+              {githubHref && (
               <Tooltip title={githubLabel}>
                 <IconButton
                   component="a"
@@ -253,6 +260,7 @@ export default function ProjectCard({ project, revealed, onOpen, onReveal }: Pro
                   <GitHubIcon fontSize="small" />
                 </IconButton>
               </Tooltip>
+              )}
             </Stack>
           </Box>
         </Box>

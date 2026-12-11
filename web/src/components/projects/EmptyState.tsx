@@ -1,6 +1,6 @@
 import { Box, Button, Typography } from '@mui/material';
 import SearchOffRoundedIcon from '@mui/icons-material/SearchOffRounded';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import GlassPanel from '../common/GlassPanel';
 import { COLORS } from '../../theme/theme';
 
@@ -11,7 +11,7 @@ interface EmptyStateProps {
 
 export default function EmptyState({ filterLabel, onReset }: EmptyStateProps) {
   return (
-    <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
+    <m.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
     <GlassPanel role="status" sx={{ py: { xs: 6, md: 8 }, px: 3, textAlign: 'center' }}>
       <Box
         sx={{
@@ -38,6 +38,6 @@ export default function EmptyState({ filterLabel, onReset }: EmptyStateProps) {
         Show all projects
       </Button>
     </GlassPanel>
-    </motion.div>
+    </m.div>
   );
 }

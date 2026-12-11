@@ -7,7 +7,6 @@ import LaunchRoundedIcon from '@mui/icons-material/LaunchRounded';
 import CheckCircleOutlineRoundedIcon from '@mui/icons-material/CheckCircleOutlineRounded';
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
 import type { Project } from '../../types/project';
-import { usePortfolio } from '../../data/PortfolioProvider';
 import { COLORS, GRADIENT } from '../../theme/theme';
 import ProjectCover from './ProjectCover';
 
@@ -48,13 +47,12 @@ function BulletList({ items, icon }: { items: readonly string[]; icon: ReactNode
 }
 
 export default function ProjectModal({ project, open, onClose }: ProjectModalProps) {
-  const { profile } = usePortfolio();
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('sm'));
   if (!project) return null;
 
-  const hasRepo = project.githubUrl !== null;
-  const githubHref = project.githubUrl ?? profile.githubRepos;
+  // Only a real repository link is shown; never the generic profile URL.
+  const githubHref = project.githubUrl;
 
   return (
     <Dialog
@@ -115,17 +113,19 @@ export default function ProjectModal({ project, open, onClose }: ProjectModalPro
           </Typography>
 
           <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.25} sx={{ mt: 2.5 }}>
-            <Button
-              component="a"
-              href={githubHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="contained"
-              startIcon={<GitHubIcon />}
-              sx={{ background: GRADIENT, color: 'var(--on-accent)' }}
-            >
-              {hasRepo ? 'View on GitHub' : 'GitHub profile'}
-            </Button>
+            {githubHref && (
+              <Button
+                component="a"
+                href={githubHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="contained"
+                startIcon={<GitHubIcon />}
+                sx={{ background: GRADIENT, color: 'var(--on-accent)' }}
+              >
+                View on GitHub
+              </Button>
+            )}
             {project.liveUrl && (
               <Button
                 component="a"
@@ -185,13 +185,37 @@ export default function ProjectModal({ project, open, onClose }: ProjectModalPro
                     {project.screenshots.map((src, index) => (
                       <Box
                         key={src}
-                        component="img"
-                        src={src}
-                        alt={`${project.title} screenshot ${index + 1}`}
-                        loading="lazy"
-                        decoding="async"
-                        sx={{ width: '100%', borderRadius: 2.5, border: `1px solid ${COLORS.border}`, display: 'block' }}
-                      />
+                        sx={{
+                          aspectRatio: '16 / 10',
+                          overflow: 'hidden',
+                          borderRadius: 2.5,
+                          border: `1px solid ${COLORS.border}`,
+                          background: 'var(--bg-elevated)',
+                          '&:hover img': { transform: 'scale(1.03)' },
+                          '@media (prefers-reduced-motion: reduce)': { '&:hover img': { transform: 'none' } },
+                        }}
+                      >
+                        <Box
+                          component="img"
+                          src={src}
+                          alt={`${project.title} screenshot ${index + 1}`}
+                          loading="lazy"
+                          decoding="async"
+                          onError={(event: React.SyntheticEvent<HTMLImageElement>) => {
+                            // Hide a broken screenshot instead of showing a broken-image icon.
+                            const frame = event.currentTarget.parentElement;
+                            if (frame) frame.style.display = 'none';
+                          }}
+                          sx={{
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'cover',
+                            objectPosition: 'top',
+                            display: 'block',
+                            transition: 'transform 0.5s ease',
+                          }}
+                        />
+                      </Box>
                     ))}
                   </Box>
                 </Block>

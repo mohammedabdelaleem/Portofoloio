@@ -1,6 +1,6 @@
 import type { PortfolioData } from '../types/portfolio';
 import { FILTER_GROUPS } from './filters';
-import { PROFILE } from './profile';
+import { PROFILE, PROFILE_PHOTO_URL } from './profile';
 import { projects } from './projects';
 import { skillCategories } from './skills';
 
@@ -19,7 +19,7 @@ export const FALLBACK_PORTFOLIO: PortfolioData = {
     linkedin: PROFILE.linkedin,
     location: PROFILE.location,
     intro: PROFILE.intro,
-    photoUrl: null,
+    photoUrl: PROFILE_PHOTO_URL,
     heroRoles: [...PROFILE.roles],
     aboutParagraphs: [
       'I am a Computer Science graduate and Full-Stack Software Developer. My main focus is the backend: ASP.NET Core applications built on Entity Framework Core and SQL Server, with authentication, role-based access, online payments and real-time notifications.',
@@ -31,7 +31,7 @@ export const FALLBACK_PORTFOLIO: PortfolioData = {
       {
         kind: 'Work',
         title: 'Real-world delivery',
-        text: 'During military service I built an Arabic web app that organizes daily commitments for a real organizational need, and the responsible leader was very satisfied with it.',
+        text: 'During military service a leader assigned me a real organizational problem: organizing and managing daily commitments. I delivered an Arabic web application for daily planning, duty scheduling and printable output.',
       },
       { kind: 'Language', title: 'Languages', text: PROFILE.languages.map((l) => `${l.name} (${l.level})`).join(' · ') },
     ],

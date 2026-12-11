@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { MotionConfig } from 'framer-motion';
+import { LazyMotion, MotionConfig } from 'framer-motion';
 import App from './App';
 import { PortfolioProvider } from './data/PortfolioProvider';
 import { ColorModeProvider } from './theme/ColorModeProvider';
@@ -10,9 +10,11 @@ createRoot(document.getElementById('root') as HTMLElement).render(
     <ColorModeProvider>
       {/* Honors the visitor's "reduce motion" system setting for every animation. */}
       <MotionConfig reducedMotion="user">
-        <PortfolioProvider>
-          <App />
-        </PortfolioProvider>
+        <LazyMotion features={() => import('./motionFeatures').then((mod) => mod.default)} strict>
+          <PortfolioProvider>
+            <App />
+          </PortfolioProvider>
+        </LazyMotion>
       </MotionConfig>
     </ColorModeProvider>
   </StrictMode>,

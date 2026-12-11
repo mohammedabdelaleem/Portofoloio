@@ -1,5 +1,5 @@
 import { Box } from '@mui/material';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import type { Project } from '../../types/project';
 import ProjectCard from './ProjectCard';
 
@@ -24,7 +24,7 @@ export default function ProjectGrid({ projects, revealedId, onOpen, onReveal }: 
     >
       <AnimatePresence mode="popLayout" initial={false}>
         {projects.map((project) => (
-          <motion.div
+          <m.div
             key={project.id}
             role="listitem"
             layout
@@ -40,7 +40,7 @@ export default function ProjectGrid({ projects, revealedId, onOpen, onReveal }: 
               onOpen={onOpen}
               onReveal={onReveal}
             />
-          </motion.div>
+          </m.div>
         ))}
       </AnimatePresence>
     </Box>

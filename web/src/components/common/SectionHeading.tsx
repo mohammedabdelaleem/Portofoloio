@@ -1,5 +1,5 @@
 import { Box, Typography } from '@mui/material';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { COLORS, GRADIENT } from '../../theme/theme';
 
 interface SectionHeadingProps {
@@ -12,7 +12,7 @@ interface SectionHeadingProps {
 export default function SectionHeading({ eyebrow, title, subtitle, id }: SectionHeadingProps) {
   return (
     <Box
-      component={motion.div}
+      component={m.div}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}

@@ -1,9 +1,35 @@
+
+# Dependencies
 **/node_modules/
+
+# Build outputs
 **/bin/
 **/obj/
 **/dist/
+**/build/
+
+# Environment variables and secrets
 **/.env
 **/.env.*
 !**/.env.example
+
+# Visual Studio / IDE
 .vs/
+**/.vs/
 .idea/
+*.user
+*.suo
+
+# Logs
+**/*.log
+
+# Temporary and backup files
+**/*.tmp
+**/*.bak
+**/*.bkp
+**/*~
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini

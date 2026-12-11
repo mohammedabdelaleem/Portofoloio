@@ -5,7 +5,7 @@ import WorkspacePremiumRoundedIcon from '@mui/icons-material/WorkspacePremiumRou
 import OpenInNewRoundedIcon from '@mui/icons-material/OpenInNewRounded';
 import VerifiedRoundedIcon from '@mui/icons-material/VerifiedRounded';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { usePortfolio } from '../../data/PortfolioProvider';
 import type { Certificate } from '../../types/portfolio';
 import { COLORS, GRADIENT } from '../../theme/theme';
@@ -73,7 +73,7 @@ export default function CertificatesSection() {
           {certificates.map((certificate, index) => {
             const date = formatDate(certificate.issuedOn);
             return (
-              <motion.div
+              <m.div
                 key={certificate.id}
                 initial={{ opacity: 0, y: 28 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -121,7 +121,7 @@ export default function CertificatesSection() {
                     )}
                   </Stack>
                 </GlassPanel>
-              </motion.div>
+              </m.div>
             );
           })}
         </Box>

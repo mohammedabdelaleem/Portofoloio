@@ -1,9 +1,12 @@
+import { useEffect, useState } from 'react';
+import DownloadRoundedIcon from '@mui/icons-material/DownloadRounded';
+import { CV_FILENAME, CV_URL, PROFILE_PHOTO_URL } from '../../data/profile';
 import { Box, Button, Container, IconButton, Stack, Tooltip, Typography, keyframes } from '@mui/material';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import MailOutlineRoundedIcon from '@mui/icons-material/MailOutlineRounded';
 import ArrowDownwardRoundedIcon from '@mui/icons-material/ArrowDownwardRounded';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { usePortfolio } from '../../data/PortfolioProvider';
 import { useTypewriter } from '../../hooks/useTypewriter';
 import { COLORS, GRADIENT } from '../../theme/theme';
@@ -79,6 +82,24 @@ function CodeCard() {
 
 /** Large portrait with a soft gradient glow behind it. */
 function ProfilePhoto({ src, name }: { src: string; name: string }) {
+  // Show the locally hosted portrait immediately, then swap to the admin-uploaded photo once it has loaded.
+  const [shown, setShown] = useState(PROFILE_PHOTO_URL);
+  useEffect(() => {
+    if (!src || src === PROFILE_PHOTO_URL) {
+      setShown(PROFILE_PHOTO_URL);
+      return;
+    }
+    let cancelled = false;
+    const img = new Image();
+    img.onload = () => {
+      if (!cancelled) setShown(src);
+    };
+    img.src = src; // on error we simply keep the local portrait
+    return () => {
+      cancelled = true;
+    };
+  }, [src]);
+
   return (
     <Box sx={{ position: 'relative', width: '100%', maxWidth: { xs: 300, sm: 360, md: 440 }, mx: { xs: 'auto', md: 0 }, ml: { md: 'auto' } }}>
       <Box
@@ -98,8 +119,12 @@ function ProfilePhoto({ src, name }: { src: string; name: string }) {
       >
         <Box
           component="img"
-          src={src}
+          src={shown}
           alt={`Portrait of ${name}`}
+          width={800}
+          height={1000}
+          decoding="async"
+          fetchPriority="high"
           sx={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
         />
       </Box>
@@ -132,7 +157,7 @@ export default function Hero() {
             alignItems: 'center',
           }}
         >
-          <Box component={motion.div} initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: 'easeOut' }}>
+          <Box component={m.div} initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: 'easeOut' }}>
             <Box
               sx={{
                 display: 'inline-flex',
@@ -243,6 +268,21 @@ export default function Hero() {
               >
                 Contact Me
               </Button>
+              <Button
+                component="a"
+                href={CV_URL}
+                download={CV_FILENAME}
+                size="large"
+                variant="outlined"
+                startIcon={<DownloadRoundedIcon />}
+                sx={{
+                  color: COLORS.text,
+                  borderColor: 'var(--border-strong)',
+                  '&:hover': { borderColor: COLORS.indigo, background: 'var(--accent-soft)' },
+                }}
+              >
+                Download CV
+              </Button>
             </Stack>
 
             <Stack direction="row" spacing={1} sx={{ mt: 4 }}>
@@ -268,7 +308,7 @@ export default function Hero() {
           </Box>
 
           <Box
-            component={motion.div}
+            component={m.div}
             initial={{ opacity: 0, y: 36 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2, ease: 'easeOut' }}

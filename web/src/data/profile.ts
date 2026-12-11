@@ -9,9 +9,9 @@ export const PROFILE = {
   email: 'mohammedabdelaleem20@gmail.com',
   github: 'https://github.com/mohammedabdelaleem',
   githubRepos: 'https://github.com/mohammedabdelaleem?tab=repositories',
-  // TODO: verify this URL. Your CV says "mohammed-abd-el-aleem", but your GitHub
-  // page links to two different LinkedIn addresses.
-  linkedin: 'https://www.linkedin.com/in/mohammed-abd-el-aleem',
+  // The single LinkedIn URL used everywhere on the site. If you manage content through the
+  // admin dashboard, the Profile page must hold this same value.
+  linkedin: 'https://www.linkedin.com/in/mohammed-abd-el-aleem-b100992a3/',
   location: 'Egypt',
   intro:
     'I build secure, maintainable web applications with ASP.NET Core, Entity Framework Core and SQL Server, and I am growing my frontend craft with React, TypeScript and Material UI.',
@@ -38,3 +38,22 @@ export const PROFILE = {
  * Leave empty to open the visitor's email app with the message pre-filled instead.
  */
 export const CONTACT_FORM_ENDPOINT = '';
+
+/** Downloadable CV, served from /public/assets so it never depends on the API or a third-party host. */
+export const CV_URL = '/assets/Mohammed-Abdelaleem-CV.pdf';
+export const CV_FILENAME = 'Mohammed-Abdelaleem-CV.pdf';
+
+/**
+ * Optional contact details. They stay hidden until you fill them in, so nothing is ever invented.
+ *   phone:        international format, e.g. '+20 103 063 2293'
+ *   city:         e.g. 'Cairo, Egypt'
+ *   availability: e.g. 'Open to junior full-stack opportunities'
+ */
+export const CONTACT_EXTRAS: { phone: string | null; city: string | null; availability: string | null } = {
+  phone: '+20 103 063 2293',
+  city: 'Cairo, Egypt',
+  availability: 'Open to junior full-stack opportunities',
+};
+
+/** Locally hosted portrait (optimized WebP, 4:5). Replace the file to change the photo. */
+export const PROFILE_PHOTO_URL = '/images/profile.webp';

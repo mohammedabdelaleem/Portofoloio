@@ -3,7 +3,7 @@ import SchoolRoundedIcon from '@mui/icons-material/SchoolRounded';
 import TranslateRoundedIcon from '@mui/icons-material/TranslateRounded';
 import StarRoundedIcon from '@mui/icons-material/StarRounded';
 import MilitaryTechRoundedIcon from '@mui/icons-material/MilitaryTechRounded';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import type { ReactNode } from 'react';
 import type { FactKind } from '../../types/portfolio';
 import { usePortfolio } from '../../data/PortfolioProvider';
@@ -54,7 +54,7 @@ export default function AboutSection() {
 
         <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1.2fr 0.8fr' }, gap: { xs: 4, md: 7 } }}>
           <Box
-            component={motion.div}
+            component={m.div}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
@@ -69,7 +69,7 @@ export default function AboutSection() {
           </Box>
 
           <Box
-            component={motion.div}
+            component={m.div}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
