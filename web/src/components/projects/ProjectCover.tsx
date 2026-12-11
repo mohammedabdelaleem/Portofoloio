@@ -19,7 +19,7 @@ interface ProjectCoverProps {
 
 /**
  * Shows the project's cover image. When there is none (or it fails to load) it
- * renders a generated gradient with the project's initials instead.
+ * renders a generated gradient with the project's initials instead....
  */
 export default function ProjectCover({ project, aspectRatio = '16 / 10' }: ProjectCoverProps) {
   const [failed, setFailed] = useState(false);
